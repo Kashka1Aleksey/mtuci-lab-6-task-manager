@@ -1,3 +1,4 @@
+
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -7,6 +8,7 @@ from PyQt6.QtWidgets import (
     QListWidget,
     QVBoxLayout,
     QHBoxLayout,
+    QMessageBox,
 )
 
 
@@ -31,6 +33,8 @@ class MainWindow(QMainWindow):
 
         self.init_ui()
 
+        self.add_button.clicked.connect(self.add_task)
+
     def init_ui(self):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
@@ -52,3 +56,17 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(self.counter_label)
 
         central_widget.setLayout(main_layout)
+
+    def add_task(self):
+        task_text = self.task_input.text().strip()
+
+        if not task_text:
+            QMessageBox.warning(
+                self,
+                "Предупреждение",
+                "Введите название задачи!"
+            )
+            return
+
+        self.task_list.addItem(task_text)
+        self.task_input.clear()
