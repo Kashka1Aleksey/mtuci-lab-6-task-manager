@@ -35,6 +35,7 @@ class MainWindow(QMainWindow):
 
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
+        self.delete_button.clicked.connect(self.delete_task)
 
     def init_ui(self):
         central_widget = QWidget()
@@ -71,3 +72,16 @@ class MainWindow(QMainWindow):
 
         self.task_list.addItem(task_text)
         self.task_input.clear()
+
+    def delete_task(self):
+        selected_row = self.task_list.currentRow()
+
+        if selected_row == -1:
+            QMessageBox.warning(
+                self,
+                "Предупреждение",
+                "Выберите задачу для удаления!"
+            )
+            return
+
+        self.task_list.takeItem(selected_row)
