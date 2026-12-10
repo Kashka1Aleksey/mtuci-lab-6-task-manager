@@ -34,6 +34,7 @@ class MainWindow(QMainWindow):
         self.init_ui()
 
         self.add_button.clicked.connect(self.add_task)
+        self.task_input.returnPressed.connect(self.add_task)
 
     def init_ui(self):
         central_widget = QWidget()
