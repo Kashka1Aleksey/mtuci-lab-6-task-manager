@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QMessageBox,
 )
+from PyQt6.QtCore import Qt
 
 
 class MainWindow(QMainWindow):
@@ -61,6 +62,7 @@ class MainWindow(QMainWindow):
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
         self.clear_button.clicked.connect(self.clear_tasks)
+        self.task_list.itemDoubleClicked.connect(self.toggle_task)
 
     def add_task(self):
         task_text = self.task_input.text().strip()
@@ -114,3 +116,13 @@ class MainWindow(QMainWindow):
     def update_counter(self):
         task_count = self.task_list.count()
         self.counter_label.setText(f"Количество задач: {task_count}")
+
+    def toggle_task(self, item):
+        font = item.font()
+        font.setStrikeOut(not font.strikeOut())
+        item.setFont(font)
+
+        if font.strikeOut():
+            item.setForeground(Qt.GlobalColor.gray)
+        else:
+            item.setForeground(Qt.GlobalColor.black)
