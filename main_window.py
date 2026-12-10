@@ -1,4 +1,3 @@
-
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -32,11 +31,8 @@ class MainWindow(QMainWindow):
         self.counter_label = QLabel("Количество задач: 0")
 
         self.init_ui()
-
-        self.add_button.clicked.connect(self.add_task)
-        self.task_input.returnPressed.connect(self.add_task)
-        self.delete_button.clicked.connect(self.delete_task)
-        self.clear_button.clicked.connect(self.clear_tasks)
+        self.connect_signals()
+        self.update_counter()
 
     def init_ui(self):
         central_widget = QWidget()
@@ -59,6 +55,12 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(self.counter_label)
 
         central_widget.setLayout(main_layout)
+
+    def connect_signals(self):
+        self.add_button.clicked.connect(self.add_task)
+        self.task_input.returnPressed.connect(self.add_task)
+        self.delete_button.clicked.connect(self.delete_task)
+        self.clear_button.clicked.connect(self.clear_tasks)
 
     def add_task(self):
         task_text = self.task_input.text().strip()
