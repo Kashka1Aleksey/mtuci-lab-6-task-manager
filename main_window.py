@@ -18,7 +18,7 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.setWindowTitle("Менеджер задач")
-        self.setGeometry(100, 100, 500, 400)
+        self.setGeometry(100, 100, 600, 400)
 
         self.label = QLabel("Новая задача")
         self.task_input = QLineEdit()
@@ -30,6 +30,7 @@ class MainWindow(QMainWindow):
         self.delete_button = QPushButton("Удалить")
         self.edit_button = QPushButton("Редактировать")
         self.clear_button = QPushButton("Очистить всё")
+        self.delete_completed_button = QPushButton("Удалить выполненные")
 
         self.counter_label = QLabel("Количество задач: 0")
 
@@ -56,6 +57,7 @@ class MainWindow(QMainWindow):
         main_layout.addLayout(input_layout)
         main_layout.addWidget(self.task_list)
         main_layout.addLayout(buttons_layout)
+        main_layout.addWidget(self.delete_completed_button)
         main_layout.addWidget(self.counter_label)
 
         central_widget.setLayout(main_layout)
@@ -66,6 +68,7 @@ class MainWindow(QMainWindow):
         self.delete_button.clicked.connect(self.delete_task)
         self.edit_button.clicked.connect(self.edit_task)
         self.clear_button.clicked.connect(self.clear_tasks)
+        self.delete_completed_button.clicked.connect(self.delete_completed_tasks)
         self.task_list.itemDoubleClicked.connect(self.toggle_task)
 
     def add_task(self):
@@ -159,3 +162,21 @@ class MainWindow(QMainWindow):
                 "Предупреждение",
                 "Название задачи не может быть пустым!"
             )
+
+    def delete_completed_tasks(self):
+        completed_count = 0
+
+        for index in range(self.task_list.count() - 1, -1, -1):
+            item = self.task_list.item(index)
+
+            if item.font().strikeOut():
+                self.task_list.takeItem(index)
+                completed_count += 1
+
+        self.update_counter()
+
+        QMessageBox.information(
+            self,
+            "Удаление выполненных задач",
+            f"Удалено выполненных задач: {completed_count}"
+        )
