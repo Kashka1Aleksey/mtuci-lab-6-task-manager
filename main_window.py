@@ -1,3 +1,4 @@
+
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -72,6 +73,7 @@ class MainWindow(QMainWindow):
 
         self.task_list.addItem(task_text)
         self.task_input.clear()
+        self.update_counter()
 
     def delete_task(self):
         selected_row = self.task_list.currentRow()
@@ -93,6 +95,7 @@ class MainWindow(QMainWindow):
 
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(selected_row)
+            self.update_counter()
 
     def clear_tasks(self):
         answer = QMessageBox.question(
@@ -104,3 +107,8 @@ class MainWindow(QMainWindow):
 
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.clear()
+            self.update_counter()
+
+    def update_counter(self):
+        task_count = self.task_list.count()
+        self.counter_label.setText(f"Количество задач: {task_count}")
