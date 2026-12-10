@@ -8,6 +8,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QMessageBox,
+    QInputDialog,
 )
 from PyQt6.QtCore import Qt
 
@@ -27,6 +28,7 @@ class MainWindow(QMainWindow):
         self.task_list = QListWidget()
 
         self.delete_button = QPushButton("Удалить")
+        self.edit_button = QPushButton("Редактировать")
         self.clear_button = QPushButton("Очистить всё")
 
         self.counter_label = QLabel("Количество задач: 0")
@@ -47,6 +49,7 @@ class MainWindow(QMainWindow):
 
         buttons_layout = QHBoxLayout()
         buttons_layout.addWidget(self.delete_button)
+        buttons_layout.addWidget(self.edit_button)
         buttons_layout.addWidget(self.clear_button)
 
         main_layout.addWidget(self.label)
@@ -61,6 +64,7 @@ class MainWindow(QMainWindow):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
+        self.edit_button.clicked.connect(self.edit_task)
         self.clear_button.clicked.connect(self.clear_tasks)
         self.task_list.itemDoubleClicked.connect(self.toggle_task)
 
@@ -126,3 +130,32 @@ class MainWindow(QMainWindow):
             item.setForeground(Qt.GlobalColor.gray)
         else:
             item.setForeground(Qt.GlobalColor.black)
+
+    def edit_task(self):
+        selected_item = self.task_list.currentItem()
+
+        if selected_item is None:
+            QMessageBox.warning(
+                self,
+                "Предупреждение",
+                "Выберите задачу для редактирования!"
+            )
+            return
+
+        old_text = selected_item.text()
+
+        new_text, ok = QInputDialog.getText(
+            self,
+            "Редактирование задачи",
+            "Введите новое название:",
+            text=old_text
+        )
+
+        if ok and new_text.strip():
+            selected_item.setText(new_text.strip())
+        elif ok:
+            QMessageBox.warning(
+                self,
+                "Предупреждение",
+                "Название задачи не может быть пустым!"
+            )
