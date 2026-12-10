@@ -1,4 +1,3 @@
-
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -36,6 +35,7 @@ class MainWindow(QMainWindow):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
+        self.clear_button.clicked.connect(self.clear_tasks)
 
     def init_ui(self):
         central_widget = QWidget()
@@ -93,3 +93,14 @@ class MainWindow(QMainWindow):
 
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(selected_row)
+
+    def clear_tasks(self):
+        answer = QMessageBox.question(
+            self,
+            "Очистка списка",
+            "Вы действительно хотите удалить все задачи?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+        )
+
+        if answer == QMessageBox.StandardButton.Yes:
+            self.task_list.clear()
